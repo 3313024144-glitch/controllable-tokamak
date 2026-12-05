@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>可操控托卡马克</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="stage"></div>
+
+    <header id="topbar">
+      <div class="brand">
+        <span class="logo"></span>
+        <div>
+          <h1>可操控托卡马克</h1>
+          <p>通用常规托卡马克 · R₀ = 1.8 m · a = 0.5 m · 教学示意模型</p>
+        </div>
+      </div>
+      <div class="status">
+        <span id="phase-badge" class="badge">待机</span>
+        <span class="clock">t = <b id="clock">0.000</b> s</span>
+        <label class="speed"
+          >时间倍率
+          <select id="speed">
+            <option value="0.25">×0.25</option>
+            <option value="1" selected>×1</option>
+            <option value="2">×2</option>
+            <option value="5">×5</option>
+          </select>
+        </label>
+        <span id="slowmo" class="slowmo" hidden>破裂慢放 ×1/50</span>
+        <button id="btn-panels" class="ghost" title="显示/隐藏面板 (H)">面板</button>
+        <button id="btn-info" class="ghost">模型说明</button>
+      </div>
+    </header>
+
+    <aside id="left" class="panel">
+      <section>
+        <h2>放电控制</h2>
+        <div class="btn-row">
+          <button id="btn-start" class="primary">开始放电</button>
+          <button id="btn-rampdown">降流熄灭</button>
+        </div>
+        <div class="btn-row">
+          <button id="btn-disrupt" class="danger">触发破裂</button>
+          <button id="btn-reset">复位</button>
+        </div>
+        <ol id="timeline" class="timeline"></ol>
+      </section>
+
+      <section>
+        <h2>运行参数 <small>滑块为目标值，右侧为实际值</small></h2>
+        <div id="param-sliders"></div>
+      </section>
+
+      <section>
+        <h2>结构视图</h2>
+        <div id="view-sliders"></div>
+        <div id="part-toggles" class="toggles"></div>
+        <div class="btn-row">
+          <button id="btn-view-iso">斜视</button>
+          <button id="btn-view-top">俯视</button>
+          <button id="btn-view-side">侧视</button>
+          <button id="btn-view-section">截面</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>物理可视化</h2>
+        <div id="physics-toggles" class="toggles"></div>
+        <div id="physics-sliders"></div>
+        <p id="fieldline-info" class="note"></p>
+        <p id="banana-info" class="note"></p>
+      </section>
+    </aside>
+
+    <aside id="right" class="panel">
+      <section>
+        <h2>运行极限</h2>
+        <div id="limits"></div>
+      </section>
+      <section>
+        <h2>状态读数</h2>
+        <div id="readouts" class="readouts"></div>
+      </section>
+      <section>
+        <h2>波形</h2>
+        <div id="charts"></div>
+      </section>
+      <section>
+        <h2>事件</h2>
+        <ul id="log" class="log"></ul>
+      </section>
+    </aside>
+
+    <div id="toast" class="toast" hidden></div>
+
+    <dialog id="info-dialog">
+      <h2>模型说明</h2>
+      <div id="info-body"></div>
+      <form method="dialog"><button class="primary">关闭</button></form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
